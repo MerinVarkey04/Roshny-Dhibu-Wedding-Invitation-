@@ -960,3 +960,69 @@ h1, h2, h3,
     color: var(--gold);
     border-color: var(--gold);
 }
+
+
+
+
+
+/* CEREMONY AND RECEPTION INDIVIDUAL BOXES */
+
+.ceremony-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+    width: 100%;
+    max-width: 900px;
+    margin: 35px auto;
+}
+
+.ceremony-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+
+    background: #FFF8ED;
+    border: 1.5px solid #D4AF66;
+    border-radius: 18px;
+
+    padding: 35px 25px;
+    min-height: 280px;
+    box-sizing: border-box;
+}
+
+.ceremony-box h3 {
+    color: #8A6338;
+    margin-bottom: 20px;
+}
+
+.ceremony-box .time-tag {
+    background: #F2E5D3;
+    color: #704B2C;
+    padding: 12px 22px;
+    margin-bottom: 15px;
+}
+
+.ceremony-box p {
+    color: #4B1725;
+    line-height: 1.8;
+    margin: 5px 0;
+}
+
+/* MOBILE VIEW */
+
+@media (max-width: 650px) {
+    .ceremony-container {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        padding: 0 12px;
+        box-sizing: border-box;
+    }
+
+    .ceremony-box {
+        width: 100%;
+        min-height: 250px;
+        padding: 30px 18px;
+    }
+}
