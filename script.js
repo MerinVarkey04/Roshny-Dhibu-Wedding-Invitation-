@@ -17,11 +17,6 @@ function openInvitation() {
             console.log("Music error:", error);
         });
     }
-
-    // Start automatic scrolling after opening
-    setTimeout(function() {
-        startAutoScroll();
-    }, 1000);
 }
 
 
@@ -183,65 +178,3 @@ if (returnTop) {
 }
 
 
-/* AUTOMATIC SCROLL WITH PAUSE / RESUME */
-
-let autoScrollTimer = null;
-let isAutoScrolling = false;
-
-function startAutoScroll() {
-
-    if (autoScrollTimer !== null) return;
-
-    isAutoScrolling = true;
-    updateScrollButton();
-
-    autoScrollTimer = setInterval(function() {
-
-        window.scrollBy(0, 1);
-
-        const atBottom =
-            window.innerHeight + window.scrollY >=
-            document.documentElement.scrollHeight - 2;
-
-        if (atBottom) {
-            stopAutoScroll();
-        }
-
-    }, 30);
-}
-
-
-function stopAutoScroll() {
-
-    if (autoScrollTimer !== null) {
-        clearInterval(autoScrollTimer);
-        autoScrollTimer = null;
-    }
-
-    isAutoScrolling = false;
-    updateScrollButton();
-}
-
-
-function toggleAutoScroll() {
-
-    if (isAutoScrolling) {
-        stopAutoScroll();
-    } else {
-        startAutoScroll();
-    }
-
-}
-
-
-function updateScrollButton() {
-
-    const button = document.getElementById("autoScrollBtn");
-
-    if (button) {
-        button.textContent = isAutoScrolling
-            ? "⏸ PAUSE"
-            : "▶ RESUME";
-    }
-
-}
