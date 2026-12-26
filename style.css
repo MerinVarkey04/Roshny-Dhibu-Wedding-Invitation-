@@ -1026,3 +1026,24 @@ h1, h2, h3,
         padding: 30px 18px;
     }
 }
+
+
+
+/* AUTO SCROLL PAUSE BUTTON */
+
+.auto-scroll-btn {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 9999;
+    background: #D4AF66;
+    color: #35101B;
+    border: 1px solid #E8D5A5;
+    border-radius: 25px;
+    padding: 12px 22px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 13px;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    display: none;
+}
