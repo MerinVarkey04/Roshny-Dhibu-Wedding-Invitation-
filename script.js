@@ -17,6 +17,11 @@ function openInvitation() {
             console.log("Music error:", error);
         });
     }
+
+    // Start automatic scrolling after opening
+    setTimeout(function() {
+        startAutoScroll();
+    }, 1000);
 }
 
 
@@ -131,11 +136,8 @@ const observer = new IntersectionObserver(
         entries.forEach(function(entry) {
 
             if (entry.isIntersecting) {
-
                 entry.target.classList.add("visible");
-
                 observer.unobserve(entry.target);
-
             }
 
         });
@@ -151,3 +153,95 @@ const observer = new IntersectionObserver(
 document.querySelectorAll(".reveal").forEach(function(section) {
     observer.observe(section);
 });
+
+
+/* RETURN TO TOP - SECOND PAGE */
+
+const returnTop = document.querySelector(".return-top");
+
+if (returnTop) {
+
+    returnTop.addEventListener("click", function(event) {
+
+        event.preventDefault();
+
+        stopAutoScroll();
+
+        document.body.classList.add("invitation-open");
+
+        const invitationPage = document.getElementById("invitation");
+
+        if (invitationPage) {
+            invitationPage.scrollIntoView({
+                behavior: "smooth",
+                block: "start"
+            });
+        }
+
+    });
+
+}
+
+
+/* AUTOMATIC SCROLL WITH PAUSE / RESUME */
+
+let autoScrollTimer = null;
+let isAutoScrolling = false;
+
+function startAutoScroll() {
+
+    if (autoScrollTimer !== null) return;
+
+    isAutoScrolling = true;
+    updateScrollButton();
+
+    autoScrollTimer = setInterval(function() {
+
+        window.scrollBy(0, 1);
+
+        const atBottom =
+            window.innerHeight + window.scrollY >=
+            document.documentElement.scrollHeight - 2;
+
+        if (atBottom) {
+            stopAutoScroll();
+        }
+
+    }, 30);
+}
+
+
+function stopAutoScroll() {
+
+    if (autoScrollTimer !== null) {
+        clearInterval(autoScrollTimer);
+        autoScrollTimer = null;
+    }
+
+    isAutoScrolling = false;
+    updateScrollButton();
+}
+
+
+function toggleAutoScroll() {
+
+    if (isAutoScrolling) {
+        stopAutoScroll();
+    } else {
+        startAutoScroll();
+    }
+
+}
+
+
+function updateScrollButton() {
+
+    const button = document.getElementById("autoScrollBtn");
+
+    if (button) {
+        button.textContent = isAutoScrolling
+            ? "⏸ PAUSE"
+            : "▶ RESUME";
+    }
+
+}
