@@ -167,8 +167,7 @@ document.querySelectorAll(".reveal").forEach(function(section) {
 
 });
 
-
-// RETURN TO TOP - SECOND PAGE
+// RETURN TO TOP - PHOTO PAGE
 
 const returnTop = document.querySelector(".return-top");
 
@@ -180,17 +179,13 @@ if (returnTop) {
 
         document.body.classList.add("invitation-open");
 
-        const invitationPage =
-            document.getElementById("invitation");
+        const photoPage = document.getElementById("invitation");
 
-        if (invitationPage) {
+        if (photoPage) {
 
-            window.scrollTo({
-
-                top: invitationPage.offsetTop,
-
-                behavior: "smooth"
-
+            photoPage.scrollIntoView({
+                behavior: "smooth",
+                block: "start"
             });
 
         }
