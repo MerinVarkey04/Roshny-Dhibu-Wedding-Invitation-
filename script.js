@@ -1,5 +1,5 @@
 
-/* OPEN INVITATION */
+// OPEN INVITATION
 
 function openInvitation() {
 
@@ -10,6 +10,7 @@ function openInvitation() {
         behavior: "instant"
     });
 
+    // Play wedding music
     const music = document.getElementById("weddingMusic");
 
     if (music) {
@@ -17,10 +18,11 @@ function openInvitation() {
             console.log("Music error:", error);
         });
     }
+
 }
 
 
-/* WEDDING COUNTDOWN */
+// WEDDING COUNTDOWN
 
 function updateCountdown() {
 
@@ -32,10 +34,12 @@ function updateCountdown() {
     const difference = weddingDate - now;
 
     if (difference <= 0) {
+
         document.getElementById("days").textContent = "00";
         document.getElementById("hours").textContent = "00";
         document.getElementById("minutes").textContent = "00";
         document.getElementById("seconds").textContent = "00";
+
         return;
     }
 
@@ -59,13 +63,15 @@ function updateCountdown() {
     document.getElementById("hours").textContent = hours;
     document.getElementById("minutes").textContent = minutes;
     document.getElementById("seconds").textContent = seconds;
+
 }
 
 updateCountdown();
+
 setInterval(updateCountdown, 1000);
 
 
-/* WALL OF WISHES */
+// WALL OF WISHES
 
 const wishForm = document.getElementById("wishForm");
 
@@ -75,12 +81,19 @@ if (wishForm) {
 
         event.preventDefault();
 
-        const name = document.getElementById("guestName").value.trim();
-        const location = document.getElementById("guestLocation").value.trim();
-        const wish = document.getElementById("guestWish").value.trim();
+        const name =
+            document.getElementById("guestName").value.trim();
+
+        const location =
+            document.getElementById("guestLocation").value.trim();
+
+        const wish =
+            document.getElementById("guestWish").value.trim();
 
         if (!name || !wish) {
+
             alert("Please enter your name and wishes.");
+
             return;
         }
 
@@ -122,7 +135,7 @@ if (wishForm) {
 }
 
 
-/* SCROLL REVEAL ANIMATION */
+// SCROLL REVEAL ANIMATION
 
 const observer = new IntersectionObserver(
 
@@ -131,8 +144,11 @@ const observer = new IntersectionObserver(
         entries.forEach(function(entry) {
 
             if (entry.isIntersecting) {
+
                 entry.target.classList.add("visible");
+
                 observer.unobserve(entry.target);
+
             }
 
         });
@@ -146,11 +162,13 @@ const observer = new IntersectionObserver(
 );
 
 document.querySelectorAll(".reveal").forEach(function(section) {
+
     observer.observe(section);
+
 });
 
 
-/* RETURN TO TOP - SECOND PAGE */
+// RETURN TO TOP - SECOND PAGE
 
 const returnTop = document.querySelector(".return-top");
 
@@ -160,21 +178,23 @@ if (returnTop) {
 
         event.preventDefault();
 
-        stopAutoScroll();
-
         document.body.classList.add("invitation-open");
 
-        const invitationPage = document.getElementById("invitation");
+        const invitationPage =
+            document.getElementById("invitation");
 
         if (invitationPage) {
-            invitationPage.scrollIntoView({
-                behavior: "smooth",
-                block: "start"
+
+            window.scrollTo({
+
+                top: invitationPage.offsetTop,
+
+                behavior: "smooth"
+
             });
+
         }
 
     });
 
 }
-
-
