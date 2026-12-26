@@ -1,18 +1,18 @@
 
-/* =====================================
-   DHIBU & ROSHNY - WEDDING INVITATION
-===================================== */
-
 @import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;500;600&family=Poppins:wght@300;400;500&display=swap');
 
+/* BASIC SETTINGS */
+
 :root {
-    --cream: #fffaf5;
-    --paper: #fffdf9;
-    --gold: #c5a267;
-    --dark-gold: #806846;
-    --pink: #d7b3ad;
-    --border: #e5d2bb;
-    --text: #65543f;
+    --maroon: #4B1725;
+    --dark-maroon: #350D18;
+    --light-maroon: #642638;
+    --gold: #D4AF66;
+    --light-gold: #E8D5A5;
+    --cream: #FFF5E6;
+    --paper: #FFF8ED;
+    --text: #4B1725;
+    --border: #D4AF66;
 }
 
 * {
@@ -26,15 +26,15 @@ html {
 }
 
 body {
-    background: var(--cream);
-    color: var(--text);
+    width: 100%;
+    overflow-x: hidden;
+    background: var(--dark-maroon);
+    color: var(--cream);
     font-family: 'Poppins', sans-serif;
     font-weight: 300;
 }
 
-/* =====================================
-   PAGE 1 - OPENING COVER
-===================================== */
+/* PAGE 1 - COVER */
 
 .hero {
     min-height: 100vh;
@@ -43,17 +43,21 @@ body {
     justify-content: center;
     align-items: center;
     padding: 20px;
-    background: radial-gradient(ellipse at center, #fffdf9, #f5eee6);
+    background: radial-gradient(
+        ellipse at center,
+        #642638,
+        #350D18
+    );
 }
 
 .welcome-card {
     width: min(100%, 460px);
     min-height: 650px;
     padding: 65px 25px;
-    background: var(--paper);
-    border: 7px double var(--border);
-    outline: 1px solid white;
-    box-shadow: 0 15px 50px rgba(87, 66, 43, .12);
+    background: var(--dark-maroon);
+    border: 7px double var(--gold);
+    outline: 1px solid var(--light-gold);
+    box-shadow: 0 15px 50px rgba(0,0,0,.25);
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -66,7 +70,7 @@ body {
     content: "";
     position: absolute;
     inset: 13px;
-    border: 1px solid #eadbc9;
+    border: 1px solid var(--light-gold);
     pointer-events: none;
 }
 
@@ -90,26 +94,26 @@ body {
 }
 
 .monogram h1 span {
-    color: var(--pink);
+    color: var(--cream);
     font-size: 65px;
 }
 
 .monogram-caption {
     font-family: 'Great Vibes', cursive;
     font-size: 28px;
-    color: #b98e87;
+    color: var(--light-gold);
     margin-top: 12px;
 }
 
 .front-subtitle {
     font-family: 'Great Vibes', cursive;
     font-size: 37px;
-    color: #b98e87;
+    color: var(--light-gold);
     margin-top: 50px;
 }
 
 .front-date {
-    color: var(--dark-gold);
+    color: var(--gold);
     letter-spacing: 5px;
     font-size: 11px;
     margin-top: 30px;
@@ -118,28 +122,25 @@ body {
 .open-btn {
     margin-top: 35px;
     padding: 16px 35px;
-    border: 1px solid #ddc1b4;
+    border: 1px solid var(--light-gold);
     border-radius: 40px;
-    background: linear-gradient(135deg, #f8e9e5, #ead3d0);
-    color: #8b6e68;
+    background: var(--gold);
+    color: var(--dark-maroon);
     font-size: 11px;
     letter-spacing: 3px;
     cursor: pointer;
-    box-shadow: 0 8px 20px #9c78631c;
     transition: .4s;
     position: relative;
     z-index: 1;
 }
 
 .open-btn:hover {
-    background: #c4a46d;
-    color: white;
+    background: var(--cream);
+    color: var(--maroon);
     transform: translateY(-3px);
 }
 
-/* =====================================
-   INVITATION SECTIONS
-===================================== */
+/* COMMON INVITATION SECTIONS */
 
 .invitation,
 .parents,
@@ -150,26 +151,24 @@ body {
     margin: 65px auto;
     padding: 75px 35px;
     text-align: center;
-    background: var(--paper);
-    border: 8px double var(--border);
-    outline: 1px solid white;
-    box-shadow: 0 15px 45px rgba(90, 67, 43, .08);
+    background: linear-gradient(
+        135deg,
+        #350D18,
+        #642638,
+        #4B1725
+    );
+    color: var(--cream);
+    border: 8px double var(--gold);
+    outline: 1px solid var(--light-gold);
+    box-shadow: 0 15px 45px rgba(0,0,0,.2);
     position: relative;
-}
-
-.invitation,
-.parents,
-.ceremony-section,
-.church-location,
-.wishes-section {
-    color: var(--text);
 }
 
 h2 {
     font-family: 'Playfair Display', serif;
     font-size: 38px;
     font-weight: 400;
-    color: var(--dark-gold);
+    color: var(--gold);
     margin: 18px 0 30px;
 }
 
@@ -179,18 +178,51 @@ h2 {
 .small-heading,
 .location-subtitle,
 .wishes-subtitle {
-    color: #9c8767;
+    color: var(--light-gold);
     font-size: 10px;
     letter-spacing: 4px;
 }
 
-/* =====================================
-   INVITATION OPENING
-===================================== */
+/* INVITATION OPENING */
+
+.opening-content {
+    width: 100%;
+}
+
+.opening-layout {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 35px;
+    width: 100%;
+}
+
+.opening-photo,
+.opening-text {
+    flex: 1;
+    min-width: 0;
+}
+
+.opening-photo {
+    display: flex;
+    justify-content: center;
+}
+
+.couple-image {
+    display: block;
+    width: 100%;
+    max-width: 450px;
+    height: auto;
+    margin: 0 auto;
+    object-fit: cover;
+    border: 5px solid var(--gold);
+    box-shadow: 0 5px 20px rgba(0,0,0,.25);
+}
 
 .butterfly {
     font-size: 28px;
     margin-bottom: 25px;
+    color: var(--gold);
 }
 
 .opening-names {
@@ -202,7 +234,7 @@ h2 {
 }
 
 .opening-names span {
-    color: var(--pink);
+    color: var(--light-gold);
 }
 
 .opening-message {
@@ -210,22 +242,20 @@ h2 {
     font-size: 17px;
     font-style: italic;
     line-height: 2;
-    color: #76654f;
+    color: var(--cream);
 }
 
-/* =====================================
-   SAVE THE DATE & COUNTDOWN
-===================================== */
+/* SAVE THE DATE AND COUNTDOWN */
 
 .save-date-section {
     margin-top: 65px;
     padding-top: 40px;
-    border-top: 1px solid var(--border);
+    border-top: 1px solid var(--gold);
 }
 
 .save-heart {
     font-size: 30px;
-    color: var(--pink);
+    color: var(--gold);
 }
 
 .save-date-section h2 {
@@ -245,6 +275,7 @@ h2 {
     letter-spacing: 5px;
     font-size: 11px;
     margin-top: 12px;
+    color: var(--cream);
 }
 
 .countdown {
@@ -258,35 +289,27 @@ h2 {
 .count-box {
     width: 85px;
     padding: 17px 8px;
-    background: #faf2eb;
-    border: 1px solid var(--border);
+    background: var(--paper);
+    border: 1px solid var(--gold);
 }
 
 .count-box span {
     display: block;
     font-family: 'Playfair Display', serif;
     font-size: 29px;
-    color: var(--gold);
+    color: var(--maroon);
 }
 
 .count-box small {
     font-size: 10px;
     letter-spacing: 2px;
+    color: var(--maroon);
 }
 
-/* =====================================
-   BRIDE AND GROOM
-===================================== */
-
-.family-intro {
-    font-family: 'Playfair Display', serif;
-    font-size: 17px;
-    font-style: italic;
-    line-height: 2;
-}
+/* BRIDE AND GROOM */
 
 .family-label {
-    margin-top: 35px;
+    margin-top: 15px;
 }
 
 .family-title {
@@ -306,13 +329,15 @@ h2 {
     flex: 1;
     max-width: 340px;
     padding: 35px 20px;
-    background: #fffaf5;
-    border: 1px solid var(--border);
-    box-shadow: 0 8px 25px #00000008;
+    background: var(--paper);
+    color: var(--maroon);
+    border: 1px solid var(--gold);
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(0,0,0,.15);
 }
 
 .family-role {
-    color: var(--gold);
+    color: #8A6338;
     letter-spacing: 4px;
     font-size: 12px;
 }
@@ -321,13 +346,13 @@ h2 {
     font-family: 'Playfair Display', serif;
     font-weight: 400;
     font-size: 23px;
-    color: var(--dark-gold);
+    color: var(--maroon);
     margin: 20px 0;
 }
 
 .family-divider,
 .wedding-rings {
-    color: var(--gold);
+    color: #A98242;
     font-size: 25px;
     margin: 18px 0;
 }
@@ -335,7 +360,7 @@ h2 {
 .parents-label {
     font-size: 10px;
     letter-spacing: 2px;
-    color: #a38d6b;
+    color: #8A6338;
 }
 
 .parent-names {
@@ -343,6 +368,11 @@ h2 {
     line-height: 1.9;
     margin-top: 12px;
     font-size: 15px;
+}
+
+.family-card p {
+    color: var(--maroon);
+    line-height: 1.8;
 }
 
 .wedding-rings {
@@ -355,9 +385,7 @@ h2 {
     font-size: 23px;
 }
 
-/* =====================================
-   CEREMONY DETAILS
-===================================== */
+/* CEREMONY DETAILS */
 
 .ceremony-date {
     width: 190px;
@@ -383,46 +411,48 @@ h2 {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 25px;
-    margin-top: 40px;
+    width: 100%;
+    max-width: 900px;
+    margin: 35px auto;
 }
 
 .ceremony-box {
-    background: #fffaf5;
-    border: 1px solid var(--border);
-    padding: 35px 20px;
-}
-
-.ceremony-icon {
-    font-size: 30px;
-    color: var(--gold);
-    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background: var(--paper);
+    border: 1.5px solid var(--gold);
+    border-radius: 18px;
+    padding: 35px 25px;
+    min-height: 280px;
+    box-sizing: border-box;
 }
 
 .ceremony-box h3 {
+    color: #8A6338;
     font-size: 13px;
     letter-spacing: 2px;
-    color: var(--dark-gold);
     margin-bottom: 20px;
+}
+
+.ceremony-box .time-tag {
+    background: #F2E5D3;
+    color: #704B2C;
+    padding: 12px 22px;
+    margin-bottom: 15px;
 }
 
 .ceremony-box p {
+    color: var(--maroon);
     font-family: 'Playfair Display', serif;
-    line-height: 2;
+    line-height: 1.8;
     font-size: 16px;
+    margin: 5px 0;
 }
 
-.time-tag {
-    display: inline-block;
-    background: #f2e8db;
-    padding: 9px 18px;
-    margin-bottom: 20px;
-    color: var(--dark-gold);
-    font-size: 12px;
-}
-
-/* =====================================
-   CHURCH LOCATION
-===================================== */
+/* CHURCH LOCATION */
 
 .church-icon {
     color: var(--gold);
@@ -434,6 +464,7 @@ h2 {
     font-family: 'Playfair Display', serif;
     font-size: 24px;
     font-weight: 400;
+    color: var(--gold);
 }
 
 .church-address,
@@ -441,14 +472,14 @@ h2 {
     font-family: 'Playfair Display', serif;
     line-height: 2;
     margin-top: 15px;
+    color: var(--cream);
 }
 
 .map-container {
     max-width: 650px;
     margin: 30px auto;
-    border: 6px solid white;
-    outline: 1px solid var(--border);
-    box-shadow: 0 8px 25px #00000012;
+    border: 6px solid var(--gold);
+    box-shadow: 0 8px 25px rgba(0,0,0,.2);
 }
 
 .map-container iframe {
@@ -456,24 +487,25 @@ h2 {
     width: 100%;
 }
 
-/* =====================================
-   COUPLE IMAGE
-===================================== */
-
-.couple-image {
-    display: block;
-    width: 100%;
-    max-width: 450px;
-    height: auto;
-    margin: 25px auto;
-    object-fit: cover;
-    border: 5px solid white;
-    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+.location-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
 }
 
-/* =====================================
-   WALL OF WISHES
-===================================== */
+.map-view-btn,
+.map-direction-btn {
+    display: inline-block;
+    padding: 12px 22px;
+    border: 1px solid var(--gold);
+    border-radius: 25px;
+    color: var(--gold);
+    text-decoration: none;
+    font-size: 12px;
+}
+
+/* WALL OF WISHES */
 
 .wishes-subtitle {
     margin-bottom: 10px;
@@ -483,80 +515,38 @@ h2 {
     font-family: 'Playfair Display', serif;
     font-size: 42px;
     font-weight: 400;
-    color: #a98283;
+    color: var(--light-gold);
     margin-bottom: 45px;
-}
-
-.wishes-container {
-    display: grid;
-    grid-template-columns: 0.8fr 1.5fr;
-    gap: 35px;
-    max-width: 1100px;
-    margin: auto;
-    align-items: center;
-}
-
-.wish-form {
-    padding: 30px;
-    background: white;
-    border: 1px solid var(--border);
-    border-radius: 20px;
-    text-align: left;
-}
-
-.wish-form h3 {
-    font-family: 'Playfair Display', serif;
-    color: var(--dark-gold);
-    font-size: 25px;
-}
-
-.wish-form p {
-    color: #77745f;
-    font-size: 13px;
-    margin: 12px 0 20px;
-}
-
-.wish-form input,
-.wish-form textarea {
-    width: 100%;
-    padding: 13px;
-    margin-bottom: 15px;
-    border: 1px solid #d8d2c5;
-    border-radius: 10px;
-    background: #fffdfb;
-    font-family: 'Poppins', sans-serif;
-    outline: none;
-}
-
-.wish-form textarea {
-    min-height: 110px;
-    resize: vertical;
-}
-
-.wish-form button {
-    width: 100%;
-    padding: 14px;
-    border: none;
-    border-radius: 30px;
-    background: #b98e87;
-    color: white;
-    cursor: pointer;
-    font-family: 'Poppins', sans-serif;
 }
 
 .wish-card-container {
     display: flex;
     flex-direction: column;
     gap: 20px;
+    width: 100%;
+    max-width: 650px;
+    margin: 0 auto;
+    min-width: 0;
 }
 
 .wish-card {
-    background: white;
-    border: 1px solid var(--border);
-    border-radius: 18px;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
     padding: 25px;
+    background: #2B2115;
+    color: var(--cream);
+    border: 1px solid var(--gold);
+    border-radius: 18px;
     text-align: left;
-    box-shadow: 0 12px 25px #0000000c;
+    box-shadow: 0 12px 25px rgba(0,0,0,.2);
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+.wish-card-top {
+    color: #F1B8C9;
+    font-size: 16px;
 }
 
 .wish-message {
@@ -565,37 +555,68 @@ h2 {
     font-size: 17px;
     line-height: 1.9;
     margin: 20px 0;
-    color: #77704e;
+    color: #D7CBA7;
+    overflow-wrap: break-word;
 }
 
 .wish-divider {
     height: 1px;
-    background: #e6ded2;
+    background: #8A795C;
     margin: 12px 0;
 }
 
+/* IMPORTANT: FIX FOR THE NAMES */
+
 .wish-author {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
     font-size: 16px;
     font-weight: 600;
-    color: var(--dark-gold);
+    color: #DCC69B;
+    line-height: 1.7;
+    white-space: normal !important;
+    overflow-wrap: anywhere;
+    word-break: normal;
+    box-sizing: border-box;
 }
 
-/* =====================================
-   THANK YOU SECTION
-===================================== */
+.wish-author span {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    white-space: normal !important;
+    overflow-wrap: anywhere;
+    word-break: normal;
+}
+
+/* THANK YOU SECTION */
 
 .thankyou-section {
+    width: 100%;
     min-height: 440px;
     padding: 65px 20px;
-    background: #fffaf5;
+    background: linear-gradient(
+        135deg,
+        #350D18,
+        #4B1725
+    );
     display: flex;
     align-items: center;
     justify-content: center;
     text-align: center;
+    box-sizing: border-box;
 }
 
 .thankyou-content {
-    max-width: 600px;
+    width: 90%;
+    max-width: 700px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
 }
 
 .thankyou-cross {
@@ -607,6 +628,7 @@ h2 {
 .thankyou-section h2 {
     font-size: 39px;
     line-height: 1.25;
+    color: var(--gold);
 }
 
 .thankyou-section p {
@@ -615,6 +637,7 @@ h2 {
     line-height: 2;
     font-size: 16px;
     margin-top: 20px;
+    color: var(--cream);
 }
 
 .thankyou-names {
@@ -625,15 +648,15 @@ h2 {
 }
 
 .return-top {
+    display: inline-block;
     text-decoration: none;
-    color: var(--dark-gold);
+    color: var(--gold);
     font-size: 10px;
     letter-spacing: 2px;
+    padding: 10px;
 }
 
-/* =====================================
-   REMOVE COVER FLOWERS
-===================================== */
+/* REMOVE COVER FLOWERS */
 
 .hero::before,
 .hero::after,
@@ -642,11 +665,9 @@ h2 {
     content: none !important;
 }
 
-/* =====================================
-   PAGE NAVIGATION
-===================================== */
+/* PAGE NAVIGATION */
 
-/* Initially show only the cover */
+/* Show only cover before opening */
 body:not(.invitation-open) #home {
     display: flex !important;
 }
@@ -660,7 +681,7 @@ body:not(.invitation-open) .thankyou-section {
     display: none !important;
 }
 
-/* After clicking OPEN INVITATION */
+/* Show invitation after OPEN INVITATION click */
 body.invitation-open #home {
     display: none !important;
 }
@@ -669,23 +690,25 @@ body.invitation-open .invitation,
 body.invitation-open .parents,
 body.invitation-open .ceremony-section,
 body.invitation-open .church-location,
-body.invitation-open .wishes-section,
-body.invitation-open .thankyou-section {
+body.invitation-open .wishes-section {
     display: block !important;
 }
 
-/* Keep invitation content visible */
+body.invitation-open .thankyou-section {
+    display: flex !important;
+}
+
+/* REVEAL CONTENT SHOULD REMAIN VISIBLE */
+
 .reveal,
 .reveal.visible {
     opacity: 1;
     transform: none;
 }
 
-/* =====================================
-   MOBILE RESPONSIVE DESIGN
-===================================== */
+/* MOBILE RESPONSIVE DESIGN */
 
-@media (max-width: 650px) {
+@media screen and (max-width: 650px) {
 
     .welcome-card {
         min-height: 570px;
@@ -705,12 +728,30 @@ body.invitation-open .thankyou-section {
     .ceremony-section,
     .church-location,
     .wishes-section {
+        width: auto;
+        max-width: calc(100% - 20px);
         margin: 25px 10px;
-        padding: 50px 18px;
+        padding: 45px 15px;
     }
 
     h2 {
         font-size: 29px;
+    }
+
+    /* Photo and invitation text stack on mobile */
+    .opening-layout {
+        flex-direction: column;
+        gap: 25px;
+    }
+
+    .opening-photo,
+    .opening-text {
+        width: 100%;
+    }
+
+    .couple-image {
+        width: 100%;
+        max-width: 100%;
     }
 
     .opening-names {
@@ -727,10 +768,19 @@ body.invitation-open .thankyou-section {
 
     .family-card {
         width: 100%;
+        max-width: 100%;
     }
 
     .ceremony-container {
         grid-template-columns: 1fr;
+        gap: 20px;
+        padding: 0;
+    }
+
+    .ceremony-box {
+        width: 100%;
+        min-height: 250px;
+        padding: 30px 18px;
     }
 
     .countdown {
@@ -746,353 +796,55 @@ body.invitation-open .thankyou-section {
         font-size: 24px;
     }
 
-    .wishes-container {
-        grid-template-columns: 1fr;
+    .map-container iframe {
+        height: 250px;
+    }
+
+    /* Wall of Wishes mobile layout */
+    #wishes {
+        overflow: hidden;
+    }
+
+    #wishes .wish-card-container {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+    }
+
+    #wishes .wish-card {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        padding: 20px 15px;
+    }
+
+    #wishes .wish-card .wish-author {
+        width: 100%;
+        max-width: 100%;
+        font-size: 15px;
+        line-height: 1.8;
+        text-align: left;
+        white-space: normal !important;
+        overflow-wrap: anywhere;
+    }
+
+    #wishes .wish-card .wish-author span {
+        display: block;
+        width: 100%;
+        font-size: 15px;
+        white-space: normal !important;
+        overflow-wrap: anywhere;
+    }
+
+    .thankyou-section {
+        padding: 55px 18px;
     }
 
     .thankyou-section h2 {
         font-size: 30px;
     }
 
-    .map-container iframe {
-        height: 250px;
-    }
-}
-
-
-/* Initially hide all invitation details */
-.invitation,
-.parents,
-.ceremony-section,
-.church-location,
-.wishes-section,
-.thankyou-section {
-    display: none;
-}
-
-/* Show invitation details after clicking */
-body.invitation-open #home {
-    display: none;
-}
-
-body.invitation-open .invitation,
-body.invitation-open .parents,
-body.invitation-open .ceremony-section,
-body.invitation-open .church-location,
-body.invitation-open .wishes-section,
-body.invitation-open .thankyou-section {
-    display: block;
-}
-
-
-
-/* FIRST PAGE */
-#home {
-    display: flex;
-}
-
-/* HIDE DETAILS INITIALLY */
-.invitation,
-.parents,
-.ceremony-section,
-.church-location,
-.wishes-section,
-.thankyou-section {
-    display: none;
-}
-
-/* AFTER CLICKING OPEN INVITATION */
-body.invitation-open #home {
-    display: none;
-}
-
-body.invitation-open .invitation,
-body.invitation-open .parents,
-body.invitation-open .ceremony-section,
-body.invitation-open .church-location,
-body.invitation-open .wishes-section,
-body.invitation-open .thankyou-section {
-    display: block;
-}
-
-
-/* FOOTER CONTENT CENTER ALIGNMENT */
-
-.thankyou-section {
-    width: 100%;
-    box-sizing: border-box;
-    text-align: center;
-}
-
-body.invitation-open .thankyou-section {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
-.thankyou-content {
-    width: 90%;
-    max-width: 700px;
-    margin: 0 auto;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-}
-
-.thankyou-content h2,
-.thankyou-content p,
-.thankyou-names,
-.return-top {
-    text-align: center;
-    margin-left: auto;
-    margin-right: auto;
-}
-
-
-
-
-/* ROYAL MAROON + GOLD WEDDING THEME */
-
-:root {
-    --maroon: #4B1725;
-    --dark-maroon: #35101B;
-    --light-maroon: #642638;
-    --gold: #D4AF66;
-    --light-gold: #E8D5A5;
-    --cream: #FFF5E6;
-}
-
-/* MAIN BACKGROUND */
-
-body {
-    background: var(--maroon);
-    color: var(--cream);
-}
-
-/* ALL SECTIONS */
-
-.hero,
-.invitation,
-.parents,
-.ceremony-section,
-.church-location,
-.wishes-section,
-.thankyou-section {
-    background: linear-gradient(
-        135deg,
-        #35101B,
-        #642638,
-        #4B1725
-    );
-    color: var(--cream);
-}
-
-/* CONTENT BOXES */
-
-.welcome-card,
-.family-card,
-.ceremony-box,
-.church-info,
-.wish-card {
-    background: #FFF8ED;
-    color: #4B1725;
-    border: 1px solid var(--gold);
-    border-radius: 12px;
-}
-
-/* GOLD HEADINGS */
-
-h1, h2, h3,
-.opening-names,
-.family-title,
-.thankyou-names {
-    color: var(--gold);
-}
-
-/* GOLD DECORATIONS */
-
-.monogram,
-.crown,
-.butterfly,
-.family-divider,
-.save-heart,
-.location-divider,
-.thankyou-cross {
-    color: var(--gold);
-}
-
-/* BUTTON */
-
-.open-btn {
-    background: var(--gold);
-    color: var(--dark-maroon);
-    border: 1px solid var(--light-gold);
-}
-
-.open-btn:hover {
-    background: var(--cream);
-    color: var(--maroon);
-}
-
-/* FOOTER */
-
-.thankyou-section {
-    text-align: center;
-}
-
-.thankyou-content {
-    text-align: center;
-    align-items: center;
-}
-
-/* GOLD BORDERS */
-
-.couple-image {
-    border: 5px solid var(--gold);
-}
-
-/* LINKS */
-
-.return-top,
-.map-view-btn,
-.map-direction-btn {
-    color: var(--gold);
-    border-color: var(--gold);
-}
-
-
-
-
-
-/* CEREMONY AND RECEPTION INDIVIDUAL BOXES */
-
-.ceremony-container {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 25px;
-    width: 100%;
-    max-width: 900px;
-    margin: 35px auto;
-}
-
-.ceremony-box {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-
-    background: #FFF8ED;
-    border: 1.5px solid #D4AF66;
-    border-radius: 18px;
-
-    padding: 35px 25px;
-    min-height: 280px;
-    box-sizing: border-box;
-}
-
-.ceremony-box h3 {
-    color: #8A6338;
-    margin-bottom: 20px;
-}
-
-.ceremony-box .time-tag {
-    background: #F2E5D3;
-    color: #704B2C;
-    padding: 12px 22px;
-    margin-bottom: 15px;
-}
-
-.ceremony-box p {
-    color: #4B1725;
-    line-height: 1.8;
-    margin: 5px 0;
-}
-
-/* MOBILE VIEW */
-
-@media (max-width: 650px) {
-    .ceremony-container {
-        grid-template-columns: 1fr;
-        gap: 20px;
-        padding: 0 12px;
-        box-sizing: border-box;
-    }
-
-    .ceremony-box {
-        width: 100%;
-        min-height: 250px;
-        padding: 30px 18px;
-    }
-}
-
-
-
-/* AUTO SCROLL PAUSE BUTTON */
-
-.auto-scroll-btn {
-    position: fixed;
-    right: 20px;
-    bottom: 20px;
-    z-index: 9999;
-    background: #D4AF66;
-    color: #35101B;
-    border: 1px solid #E8D5A5;
-    border-radius: 25px;
-    padding: 12px 22px;
-    font-family: 'Poppins', sans-serif;
-    font-size: 13px;
-    cursor: pointer;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
-    display: none;
-}
-
-/* MOBILE NAME LINE BREAK */
-
-.mobile-break {
-    display: none;
-}
-
-@media screen and (max-width: 600px) {
-
-    .mobile-break {
-        display: block;
-    }
-
-    .wish-author {
-        font-size: 16px;
-        line-height: 1.6;
-        white-space: normal;
-        overflow-wrap: break-word;
-    }
-
-}
-/* FIX WISH AUTHOR NAMES IN MOBILE */
-
-#wishes .wish-card .wish-author {
-    display: block !important;
-    width: 100% !important;
-    max-width: 100% !important;
-    box-sizing: border-box !important;
-    white-space: normal !important;
-    overflow-wrap: anywhere !important;
-    word-break: normal !important;
-    font-size: 16px;
-    line-height: 1.7;
-}
-
-#wishes .wish-card {
-    max-width: 100%;
-    min-width: 0;
-    box-sizing: border-box;
-    overflow: hidden;
-}
-
-@media screen and (max-width: 600px) {
-    #wishes .wish-card .wish-author {
+    .thankyou-section p {
         font-size: 15px;
-        text-align: left;
     }
 }
-
